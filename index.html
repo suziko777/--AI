@@ -3,89 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>津軽弁毒舌AI</title>
-<style>
-body {
-  background: #171923;
-  color: white;
-  font-family: sans-serif;
-  text-align: center;
-  padding: 25px;
-}
-button {
-  padding: 15px 25px;
-  border-radius: 12px;
-  border: none;
-  font-size: 18px;
-}
-#status { color: #8ee6b0; }
-#reply { margin-top: 30px; font-size: 20px; }
-</style>
+<title>音声テスト</title>
 </head>
 <body>
-
-<h1>津軽弁毒舌AI</h1>
-<p id="status">待機中</p>
-<button onclick="startListening()">起動</button>
-<div id="reply">かちゃくちゃねぇ……</div>
+<h2>音声テスト</h2>
+<button onclick="testVoice()">音を出す</button>
 
 <script>
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
-
-let recognition;
-
-function startListening() {
-  if (!SpeechRecognition) {
-    document.getElementById("status").textContent =
-      "このブラウザでは音声認識を利用できません";
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "ja-JP";
-  recognition.continuous = true;
-  recognition.interimResults = false;
-
-  recognition.onstart = () => {
-    document.getElementById("status").textContent =
-      "音声認識中";
-  };
-
-  recognition.onresult = (event) => {
-    const text = event.results[event.results.length - 1][0].transcript;
-    respond(text);
-  };
-
-  recognition.onend = () => {
-    document.getElementById("status").textContent =
-      "認識終了";
-  };
-
-  recognition.start();
-}
-
-function respond(text) {
-  const replies = [
-    "なんぼ考えても、そりゃ筋が通らねぇべ。かちゃくちゃねぇ。",
-    "んだべなぁ。ずいぶんと立派な話だこと。",
-    "あいや、そったら話になんねぇべ。",
-    "まんず落ち着げ。話があっちゃこっちゃ行ってら。",
-    "かちゃくちゃねぇ！ 何の話だべ、ほんとに。"
-  ];
-
-  const reply = replies[Math.floor(Math.random() * replies.length)];
-
-  document.getElementById("reply").textContent = reply;
-
-  const speech = new SpeechSynthesisUtterance(reply);
-  speech.lang = "ja-JP";
-  speech.rate = 1.05;
-  speech.pitch = 0.85;
-  speechSynthesis.speak(speech);
+function testVoice() {
+  const msg = new SpeechSynthesisUtterance("こんにちは。音声テストです。");
+  msg.lang = "ja-JP";
+  window.speechSynthesis.speak(msg);
 }
 </script>
-
 </body>
 </html>
